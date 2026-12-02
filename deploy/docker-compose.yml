@@ -16,7 +16,7 @@ x-unprivileged: &unprivileged
 services:
   postgres:
     <<: *nnp
-    image: postgres:17.12@sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac
+    image: postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
     restart: unless-stopped
     environment:
       POSTGRES_USER: sdlc
@@ -36,7 +36,7 @@ services:
   # `sdlc-agent restore <file>` brings one back, even after the database volume was deleted. It runs as the installing user.
   backup:
     <<: *unprivileged
-    image: postgres:17.12@sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac
+    image: postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
     restart: unless-stopped
     user: "${SDLC_UID:-0}:${SDLC_GID:-0}"
     read_only: true
